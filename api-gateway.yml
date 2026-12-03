@@ -28,6 +28,6 @@ spring:
               predicates:
                 - Path=/api/v1/tickets/**
             - id: notification-service
-              uri: lb://service-notification
+              uri: lb://notification-service
               predicates:
                 - Path=/api/v1/notifications/**
