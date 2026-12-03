@@ -4,32 +4,30 @@ server:
 spring:
   cloud:
     gateway:
-      discovery:
-        locator:
-          enabled: false
-          lower-case-service-id: true
-      routes:
-        - id: customer-service
-          uri: lb://customer-service
-          predicates:
-            - Path=/api/v1/customers/**
-        - id: event-service
-          uri: lb://event-service
-          predicates:
-            - Path=/api/v1/events/**
-        - id: booking-service
-          uri: lb://booking-service
-          predicates:
-            - Path=/api/v1/bookings/**
-        - id: payment-service
-          uri: lb://payment-service
-          predicates:
-            - Path=/api/v1/payments/**
-        - id: ticket-service
-          uri: lb://ticket-service
-          predicates:
-            - Path=/api/v1/tickets/**
-        - id: notification-service
-          uri: lb://service-notification
-          predicates:
-            - Path=/api/v1/notifications/**
+      server:
+        webflux:
+          routes:
+            - id: customer-service
+              uri: lb://customer-service
+              predicates:
+                - Path=/api/v1/customers/**
+            - id: event-service
+              uri: lb://event-service
+              predicates:
+                - Path=/api/v1/events/**
+            - id: booking-service
+              uri: lb://booking-service
+              predicates:
+                - Path=/api/v1/bookings/**
+            - id: payment-service
+              uri: lb://payment-service
+              predicates:
+                - Path=/api/v1/payments/**
+            - id: ticket-service
+              uri: lb://ticket-service
+              predicates:
+                - Path=/api/v1/tickets/**
+            - id: notification-service
+              uri: lb://service-notification
+              predicates:
+                - Path=/api/v1/notifications/**
