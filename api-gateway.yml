@@ -14,11 +14,15 @@ spring:
             - id: event-service
               uri: lb://event-service
               predicates:
-                - Path=/api/v1/customers/**
-            - id: event-service
+                - Path=/api/v1/events/**
+            - id: event-categories-service
               uri: lb://event-service
               predicates:
-                - Path=/api/v1/events/**
+                - Path=/api/v1/categories/**
+            - id: event-venues-service
+              uri: lb://event-service
+              predicates:
+                - Path=/api/v1/venues/**
             - id: booking-service
               uri: lb://booking-service
               predicates:
